@@ -1,0 +1,10 @@
+# CritzWarps warp storage. Use /setwarp in game, or edit this file and run /critzwarps reload.
+# Example:
+# warps:
+#   market:
+#     display-name: "<gold>Market"
+#     description: "Trade with other players"
+#     icon: EMERALD
+#     permission-required: false
+#     location: {world: "minecraft:overworld", x: 0.5, y: 64.0, z: 0.5, yaw: 0.0, pitch: 0.0}
+warps: {}

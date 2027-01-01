@@ -1,0 +1,94 @@
+# CritzWarps by Critz. Text uses MiniMessage formatting. Apply changes with /critzwarps reload.
+
+spawn:
+  first-join-teleport: true
+  death-respawn: true
+  # When true, spawn replaces bed and respawn anchor locations.
+  override-bed-and-anchor: true
+  manual-enabled: true
+  # Written by /setspawn. Leave empty until then.
+  location: {}
+
+teleport:
+  delay-seconds: 3
+  countdown: true
+  cancel-on-move: true
+  # Blocks a player may drift before the teleport cancels. Looking around never cancels.
+  move-tolerance: 0.2
+  cancel-on-damage: true
+
+safety:
+  enabled: true
+  # How many blocks above the target may be searched for a safe position.
+  search-up: 3
+  hazards: [LAVA, FIRE, SOUL_FIRE, MAGMA_BLOCK, CAMPFIRE, SOUL_CAMPFIRE, CACTUS, SWEET_BERRY_BUSH, POWDER_SNOW, WITHER_ROSE, END_PORTAL, NETHER_PORTAL]
+
+warps:
+  # When true, new warps need critzwarps.warp.<name>.
+  require-permission-by-default: false
+  default-icon: ENDER_PEARL
+
+# Format: "key volume pitch". Leave empty to silence.
+sounds:
+  countdown: "minecraft:block.note_block.hat 0.6 1.2"
+  success: "minecraft:entity.enderman.teleport 0.6 1.0"
+  cancelled: "minecraft:block.note_block.bass 0.8 0.7"
+  menu-open: "minecraft:block.barrel.open 0.5 1.2"
+  click: "minecraft:ui.button.click 0.4 1.0"
+
+gui:
+  title: "CritzWarps"
+  show-locked-warps: false
+  # Inventory slots 0-53. The menu is always 54 slots.
+  content-slots: [10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34,37,38,39,40,41,42,43]
+  previous-slot: 48
+  close-slot: 49
+  next-slot: 50
+  filler: GRAY_STAINED_GLASS_PANE
+  previous-item: ARROW
+  close-item: BARRIER
+  next-item: ARROW
+  empty-item: PAPER
+  previous-name: "<yellow>Previous page"
+  close-name: "<red>Close"
+  next-name: "<yellow>Next page"
+  page-lore: "<gray>Page <white><page></white> of <white><pages>"
+  empty-name: "<gray>No warps available"
+  warp-name: "<gold><name>"
+  description-line: "<gray><description>"
+  click-line: "<yellow>Click to teleport"
+  locked-line: "<red>Locked"
+
+messages:
+  prefix: "<dark_gray>[<gold>CritzWarps</gold>]</dark_gray> "
+  no-permission: "<red>You do not have permission to do that."
+  player-only: "<red>Only players can use this command."
+  usage: "<red>Usage: <white><usage>"
+  spawn-set: "<green>Server spawn saved."
+  spawn-not-set: "<red>The server spawn has not been set. An admin can use /setspawn."
+  spawn-disabled: "<red>/spawn is currently disabled."
+  warp-created: "<green>Warp <white><warp></white> created."
+  warp-updated: "<green>Warp <white><warp></white> moved to your location."
+  warp-deleted: "<green>Warp <white><warp></white> deleted."
+  warp-unknown: "<red>There is no warp called <white><warp></white>."
+  warp-changed: "<green>Updated warp <white><warp></white>."
+  invalid-name: "<red>Warp names use 1-32 letters, numbers, _ or -, and cannot be 'list'."
+  invalid-material: "<red><white><value></white> is not a usable item."
+  invalid-boolean: "<red>Use true or false."
+  warp-list: "<gray>Warps (<count>): <white><list>"
+  no-warps: "<gray>No warps available."
+  countdown: "<gray>Teleporting to <destination><gray> in <white><seconds></white>s. Do not move."
+  countdown-start: "<gray>Teleporting to <destination><gray> in <white><seconds></white>s."
+  teleported: "<green>Teleported to <destination><green>."
+  cancelled-move: "<red>Teleport cancelled because you moved."
+  cancelled-damage: "<red>Teleport cancelled because you took damage."
+  cancelled-death: "<red>Teleport cancelled because you died."
+  cancelled-reload: "<red>Teleport cancelled by a plugin reload."
+  already-teleporting: "<red>You already have a teleport in progress."
+  world-unavailable: "<red>That destination's world is not loaded."
+  unsafe: "<red>That destination is not safe right now."
+  teleport-failed: "<red>Teleport failed. Please try again."
+  save-failed: "<red>Could not save. Check the server console."
+  reloaded: "<green>Configuration and warps reloaded."
+  reload-failed: "<red>Reload failed, previous settings kept: <white><error>"
+  info: "<gold>CritzWarps <white><version></white> <gray>by Critz | Warps: <white><count></white> <gray>| Spawn: <white><spawn>"

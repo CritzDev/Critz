@@ -1,0 +1,42 @@
+name: CritzWarps
+version: '${version}'
+main: com.critz.warps.CritzWarpsPlugin
+api-version: '26.4'
+author: Critz
+description: Spawn and warp management with a clean inventory menu.
+commands:
+  spawn:
+    description: Teleport to the server spawn.
+  setspawn:
+    description: Set the server spawn to your location.
+  warp:
+    description: Teleport to a warp.
+    usage: /warp <name|list>
+  warps:
+    description: Open the warp menu.
+  setwarp:
+    description: Create or move a warp.
+    usage: /setwarp <name>
+  delwarp:
+    description: Delete a warp.
+    usage: /delwarp <name>
+  critzwarps:
+    description: CritzWarps administration.
+    usage: /critzwarps <reload|info|list|seticon|setdisplayname|setdescription|setpermission>
+permissions:
+  critzwarps.admin:
+    description: Full CritzWarps management.
+    default: op
+    children:
+      critzwarps.spawn: true
+      critzwarps.warp: true
+      critzwarps.warps: true
+  critzwarps.spawn:
+    description: Use /spawn.
+    default: true
+  critzwarps.warp:
+    description: Use /warp.
+    default: true
+  critzwarps.warps:
+    description: Open the menu and list warps.
+    default: true
